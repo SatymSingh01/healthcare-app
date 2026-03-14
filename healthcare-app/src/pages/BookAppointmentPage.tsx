@@ -94,7 +94,7 @@ function getTimeSlots(doctor: Doctor | undefined, date: Date | null): string[] {
 
 export function BookAppointmentPage() {
   const { patient } = useAuth()
-  const { bookAppointment, getDoctor } = useAppointments()
+  const { bookAppointment } = useAppointments()
   const navigate = useNavigate()
   const [step, setStep] = useState<Step>(1)
   const [submitError, setSubmitError] = useState<string | null>(null)
@@ -139,11 +139,11 @@ export function BookAppointmentPage() {
 
   const onNext = () => {
     if (!canGoNext) return
-    setStep((prev) => Math.min(4, (prev + 1) as Step))
+    setStep((prev) => Math.min(4, prev + 1) as Step)
   }
 
   const onBack = () => {
-    setStep((prev) => Math.max(1, (prev - 1) as Step))
+    setStep((prev) => Math.min(4, prev + 1) as Step)
   }
 
   const onSubmit = async (values: BookingFormValues) => {
@@ -329,7 +329,7 @@ export function BookAppointmentPage() {
                   <DatePicker
                     id="date"
                     selected={date}
-                    onChange={(d) => {
+                    onChange={(d: Date | null) => {
                       setValue('date', d)
                       setValue('time', '')
                     }}
